@@ -1,0 +1,136 @@
+@media (max-width: 350px) {
+  .count__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 260px;
+    margin-inline: auto;
+  }
+
+  .hero__date {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .message__ornaments,
+  .hero__ornament-slot--c,
+  .hero__ornament-slot--f,
+  .closing__orn--b,
+  .closing__orn--c {
+    display: none;
+  }
+
+  .count__orn--2,
+  .count__orn--3 {
+    display: none;
+  }
+
+  .opening__ornament--c {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) and (max-width: 600px) {
+  .opening__inner {
+    gap: 0.5rem;
+  }
+
+  .opening__title {
+    font-size: clamp(1.8rem, 7.6vw, 2.4rem);
+  }
+
+  .envelope {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .timeline {
+    --axis: 50%;
+  }
+
+  .timeline__item {
+    width: 50%;
+    padding-left: 0;
+  }
+
+  .timeline__item--left {
+    padding-right: 64px;
+    text-align: right;
+  }
+
+  .timeline__item--left .timeline__medal {
+    left: 100%;
+  }
+
+  .timeline__item--right {
+    margin-left: 50%;
+    padding-left: 64px;
+  }
+
+  .timeline__item--right .timeline__medal {
+    left: 0;
+  }
+
+  .timeline__item:not(:first-child) {
+    margin-top: -1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .meet__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    justify-items: center;
+  }
+
+  .calendar {
+    width: 320px;
+  }
+
+  .spirit__content {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    text-align: left;
+  }
+
+  .spirit__words {
+    align-items: flex-start;
+  }
+
+  .spirit__quote {
+    max-width: 26ch;
+  }
+
+  .hero__content {
+    gap: 0.5rem;
+  }
+
+  .pine {
+    width: clamp(260px, 28vw, 420px);
+  }
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --pad-y: clamp(6rem, 14vh, 9rem);
+  }
+
+  .hero__ornament-slot--a { left: 12%; }
+  .hero__ornament-slot--d { right: 12%; }
+}
+
+@media (hover: none) {
+  .btn:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__date {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .hero__date-sep {
+    display: none;
+  }
+}
