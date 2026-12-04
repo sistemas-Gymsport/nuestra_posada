@@ -13,7 +13,6 @@ npm run preview  # revisar la compilación localmente
 
 ## Dónde se edita la información
 
-Todo el contenido del evento está en **`src/config/eventConfig.js`**: textos, fecha, horarios, itinerario, rutas de logotipos, archivo de calendario y parámetros de animación.
 
 ### Ubicación del salón
 
@@ -24,12 +23,13 @@ location: {
   venueName: 'Nombre del salón',
   address: 'Calle, número, colonia, Querétaro, Qro.',
   mapsUrl: 'https://maps.app.goo.gl/xxxxxxxx',
+  mapsEmbedUrl: 'https://www.google.com/maps/embed?pb=...',
 },
 ```
 
 - Mientras los tres valores estén vacíos se muestra «Próximamente te compartiremos la ubicación de nuestra celebración».
 - El botón «Ver ubicación» sólo aparece si `mapsUrl` es un enlace `https` de Google Maps (`google.com`, `google.com.mx`, `maps.app.goo.gl`, `goo.gl`).
-- El nombre y la dirección también se incluyen automáticamente en el archivo `.ics` de «Agregar a mi calendario».
+- `mapsEmbedUrl` es el `src` del iframe que da Google Maps en «Compartir → Insertar un mapa»; si está vacío no se muestra el mapa.
 
 ## Música de fondo
 
@@ -65,12 +65,11 @@ src/components/
   animations/      canvas de nieve y partículas doradas, confeti
   ui/              logotipos y barra de progreso
 src/hooks/         revelado por scroll, parallax, línea de tiempo, movimiento reducido
-src/utils/         generación ICS, validación de Google Maps, utilidades de dispositivo
+src/utils/         validación de Google Maps, utilidades de dispositivo
 src/styles/        variables, global, animaciones, apertura, secciones, responsive
 ```
 
 ## Notas
 
 - La cuenta regresiva apunta a `2026-12-11T16:00:00-06:00` (hora de Querétaro) y muestra «¡Llegó el gran día de nuestra celebración!» al llegar la fecha.
-- El archivo de calendario no define hora de término porque sólo se conoce el horario de la comida.
 - Con «Reducir movimiento» activado en el dispositivo, se desactivan nieve, partículas y animaciones intensas.

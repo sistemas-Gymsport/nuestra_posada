@@ -134,3 +134,10 @@
     display: none;
   }
 }
+
+@media (min-width: 900px) {
+  .hero__annivs {
+    flex-direction: row;
+    gap: 1.4rem;
+  }
+}

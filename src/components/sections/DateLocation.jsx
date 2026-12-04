@@ -1,24 +1,17 @@
-import { useState } from 'react';
-import { CalendarPlus, Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin } from 'lucide-react';
 import { eventConfig } from '../../config/eventConfig';
-import { downloadIcs } from '../../utils/ics';
-import { getSafeMapsUrl } from '../../utils/location';
+import { getSafeMapsEmbedUrl, getSafeMapsUrl } from '../../utils/location';
 import { Holly } from '../decorations/Flourish';
 import PineBranch from '../decorations/PineBranch';
 
 export default function DateLocation() {
   const { meeting } = eventConfig.texts;
   const { date, location } = eventConfig;
-  const [saved, setSaved] = useState(false);
   const mapsUrl = getSafeMapsUrl(location.mapsUrl);
+  const embedUrl = getSafeMapsEmbedUrl(location.mapsEmbedUrl);
   const venue = location.venueName.trim();
   const address = location.address.trim();
   const hasDetails = Boolean(venue || address || mapsUrl);
-
-  const addToCalendar = () => {
-    downloadIcs();
-    setSaved(true);
-  };
 
   return (
     <section id="fecha" className="section meet" data-section aria-labelledby="meet-title">
@@ -58,24 +51,41 @@ export default function DateLocation() {
             ) : (
               <p className="place__pending">{meeting.pending}</p>
             )}
-            <div className="place__actions">
-              {mapsUrl && (
+            {mapsUrl && (
+              <div className="place__actions">
                 <a className="btn btn--gold" href={mapsUrl} target="_blank" rel="noopener noreferrer">
                   <MapPin size={18} aria-hidden="true" />
                   <span>{meeting.mapsButton}</span>
                   <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
                 </a>
-              )}
-              <button type="button" className="btn btn--outline" onClick={addToCalendar}>
-                <CalendarPlus size={18} aria-hidden="true" />
-                <span>{meeting.calendarButton}</span>
-              </button>
-            </div>
-            <p className="place__status" role="status" aria-live="polite">
-              {saved ? meeting.calendarDone : ''}
-            </p>
+              </div>
+            )}
           </div>
         </div>
+        {embedUrl && (
+          <figure className="map-card" data-reveal="scale" style={{ '--d': '.15s' }}>
+            <div className="map-card__frame">
+              <iframe
+                className="map-card__iframe"
+                src={embedUrl}
+                title={`Mapa de ubicación: ${venue || meeting.locationTitle}`}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <span className="map-card__corner map-card__corner--tl" aria-hidden="true" />
+              <span className="map-card__corner map-card__corner--tr" aria-hidden="true" />
+              <span className="map-card__corner map-card__corner--bl" aria-hidden="true" />
+              <span className="map-card__corner map-card__corner--br" aria-hidden="true" />
+            </div>
+            {venue && (
+              <figcaption className="map-card__caption">
+                <MapPin size={16} aria-hidden="true" />
+                <span>{venue}</span>
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
     </section>
   );

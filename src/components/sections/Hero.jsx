@@ -19,7 +19,7 @@ const ORNAMENTS = [
 export default function Hero({ headingRef }) {
   const sectionRef = useRef(null);
   const { hero } = eventConfig.texts;
-  const { eventTitle, date, anniversary } = eventConfig;
+  const { eventTitle, date, anniversary, partnerAnniversary } = eventConfig;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -88,11 +88,18 @@ export default function Hero({ headingRef }) {
           <span className="hero__year gold-text" data-reveal="scale" style={{ '--d': '.95s' }} aria-hidden="true">{eventTitle.year}</span>
         </h1>
         <p className="script hero__intro hero__intro--second" data-reveal="up" style={{ '--d': '1.1s' }}>{hero.anniversaryIntro}</p>
-        <p className="hero__anniv" data-reveal="up" style={{ '--d': '1.25s' }}>
-          <span className="hero__anniv-number gold-text">{anniversary.number}<sup>.º</sup></span>
-          <span className="hero__anniv-label">{hero.anniversaryLabel.replace('GYMSPORT', '')}<strong>{anniversary.company}</strong></span>
-        </p>
-        <p className="hero__date" data-reveal="up" style={{ '--d': '1.4s' }}>
+        <div className="hero__annivs">
+          <p className="hero__anniv" data-reveal="up" style={{ '--d': '1.25s' }}>
+            <span className="hero__anniv-number gold-text">{anniversary.number}<sup>.º</sup></span>
+            <span className="hero__anniv-label">{hero.anniversaryLabel}<strong>{anniversary.company}</strong></span>
+          </p>
+          <span className="script hero__annivs-join" data-reveal="scale" style={{ '--d': '1.35s' }}>y el</span>
+          <p className="hero__anniv hero__anniv--geo" data-reveal="up" style={{ '--d': '1.45s' }}>
+            <span className="hero__anniv-number rose-text">{partnerAnniversary.number}<sup>.º</sup></span>
+            <span className="hero__anniv-label">{hero.anniversaryLabel}<strong>{partnerAnniversary.company}</strong></span>
+          </p>
+        </div>
+        <p className="hero__date" data-reveal="up" style={{ '--d': '1.6s' }}>
           <span>{date.longLabel}</span>
           <span className="hero__date-sep" aria-hidden="true" />
           <span className="hero__time">{date.startTime}</span>

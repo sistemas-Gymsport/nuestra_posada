@@ -20,7 +20,7 @@ const date = {
 export const eventConfig = {
   eventName: 'Posada Navideña 2026',
   eventTitle: { main: 'Posada', secondary: 'Navideña', year: '2026' },
-  complementaryName: '18.º Aniversario de GYMSPORT',
+  complementaryName: '18.º Aniversario de GYMSPORT y 10.º de GEO GYM',
   concept: '18 años creciendo juntos. Una Navidad para celebrar lo que somos',
 
   companies: {
@@ -46,6 +46,12 @@ export const eventConfig = {
     company: 'GYMSPORT',
   },
 
+  partnerAnniversary: {
+    number: 10,
+    ordinal: '10.º',
+    company: 'GEO GYM',
+  },
+
   date,
   schedule,
 
@@ -56,9 +62,11 @@ export const eventConfig = {
   },
 
   location: {
-    venueName: '',
-    address: '',
-    mapsUrl: '',
+    venueName: 'Salón De Fiestas Mairé',
+    address: 'Cuicatecos 142, Cerrito Colorado, 76116 Santiago de Querétaro, Qro.',
+    mapsUrl: 'https://www.google.com/maps?ftid=0x85d350f410c4924d:0x81e9ca77145be5e0',
+    mapsEmbedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9602.235460456795!2d-100.45826430969439!3d20.639227474432325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d350f410c4924d%3A0x81e9ca77145be5e0!2sSal%C3%B3n%20De%20Fiestas%20Mair%C3%A9!5e0!3m2!1ses-419!2smx!4v1796422234349!5m2!1ses-419!2smx',
   },
 
   texts: {
@@ -73,19 +81,19 @@ export const eventConfig = {
       companies: 'GYMSPORT & GEO GYM',
       intro: 'Tenemos el honor de invitarte a nuestra',
       anniversaryIntro: 'Y a celebrar juntos el',
-      anniversaryLabel: 'Aniversario de GYMSPORT',
+      anniversaryLabel: 'Aniversario de',
       scrollCue: 'Desliza para descubrir más',
     },
     anniversary: {
-      title: '18 años de esfuerzo, pasión y crecimiento',
-      body: 'Cada logro, cada desafío y cada paso que hemos dado ha sido posible gracias a las personas que forman parte de nuestra historia. Hoy celebramos 18 años de GYMSPORT y agradecemos a quienes, junto a GEO GYM, hacen de este equipo una gran familia.',
-      tagline: '18 años creciendo juntos',
+      title: 'Años de esfuerzo, pasión y crecimiento',
+      body: 'Cada logro, cada desafío y cada paso que hemos dado ha sido posible gracias a las personas que forman parte de nuestra historia. Hoy celebramos 18 años de GYMSPORT y 10 años de GEO GYM, y agradecemos a quienes hacen de este equipo una gran familia.',
+      tagline: 'Creciendo juntos',
     },
     invitation: {
       title: '¡Estás cordialmente invitado!',
       paragraphs: [
         'En esta época tan especial queremos reunirnos para celebrar los logros alcanzados, agradecer el esfuerzo de cada integrante de nuestro equipo y compartir momentos que nos recuerden lo importante que es crecer juntos.',
-        'GYMSPORT y GEO GYM tienen el gusto de invitarte a nuestra Posada Navideña 2026 y a la celebración del 18.º aniversario de GYMSPORT.',
+        'GYMSPORT y GEO GYM tienen el gusto de invitarte a nuestra Posada Navideña 2026 y a la celebración del 18.º aniversario de GYMSPORT y del 10.º aniversario de GEO GYM.',
         'Será una ocasión para disfrutar, convivir y crear nuevos recuerdos.',
       ],
     },
@@ -98,8 +106,6 @@ export const eventConfig = {
       locationTitle: 'Lugar de la celebración',
       pending: 'Próximamente te compartiremos la ubicación de nuestra celebración',
       mapsButton: 'Ver ubicación',
-      calendarButton: 'Agregar a mi calendario',
-      calendarDone: 'Listo. Abre el archivo descargado para guardar el evento en tu calendario.',
     },
     itinerary: {
       title: 'Una tarde para celebrar juntos',
@@ -117,7 +123,7 @@ export const eventConfig = {
     closing: {
       title: '¡Te esperamos!',
       paragraphs: [
-        'Porque los mejores momentos se celebran juntos, queremos compartir contigo la alegría de esta Navidad y el orgullo de cumplir 18 años de historia.',
+        'Porque los mejores momentos se celebran juntos, queremos compartir contigo la alegría de esta Navidad y el orgullo de cumplir 18 años de GYMSPORT y 10 años de GEO GYM.',
         'Tu presencia hará que esta celebración sea aún más especial.',
       ],
       emphasis: '¡No faltes!',
@@ -161,11 +167,6 @@ export const eventConfig = {
     },
   ],
 
-  calendar: {
-    fileName: 'posada-navidena-2026.ics',
-    summary: 'Posada Navideña 2026 y 18.º Aniversario de GYMSPORT',
-    description: `GYMSPORT y GEO GYM te invitan a la Posada Navideña 2026 y a celebrar el 18.º aniversario de GYMSPORT. Recepción: ${schedule.reception} Servicio de comida: de ${schedule.foodStart} a ${schedule.foodEnd} Habrá sorteo de sorpresas, convivencia y muchas sorpresas más.`,
-  },
 
   animations: {
     envelope: {

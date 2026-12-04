@@ -16,3 +16,15 @@ export function getSafeMapsUrl(raw) {
 export function hasLocation(location) {
   return Boolean(location?.venueName?.trim() || location?.address?.trim() || getSafeMapsUrl(location?.mapsUrl));
 }
+
+export function getSafeMapsEmbedUrl(raw) {
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  try {
+    const url = new URL(raw.trim());
+    const host = url.hostname.toLowerCase();
+    const isGoogle = host === 'www.google.com' || host === 'maps.google.com' || host === 'www.google.com.mx';
+    return url.protocol === 'https:' && isGoogle && url.pathname.startsWith('/maps/embed') ? url.href : null;
+  } catch {
+    return null;
+  }
+}
